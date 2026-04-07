@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dice Roller</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #ffffff;
+            transition: background-color 0.3s ease;
+        }
+
+        .container {
+            margin-top: 100px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #dice {
+            font-size: 80px;
+            width: 120px;
+            height: 120px;
+            line-height: 120px;
+            margin: 20px auto;
+            border: 3px solid black;
+            border-radius: 10px;
+            background-color: #f4f4f4;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+    <h1>🎲 Dice Roller</h1>
+    <div id="dice">1</div>
+    <button onclick="rollDice()">Roll Dice</button>
+    </div>
+    <script>
+        function rollDice() {
+            const dice = document.getElementById("dice");
+            const body = document.body;
+
+            let colors = ["#ff4d4d", "#4da6ff", "#4dff88", "#ffd24d", "#b84dff", "#ff944d"];
+
+            // Start rolling animation
+            let count = 0;
+
+            let interval = setInterval(() => {
+                let randomNumber = Math.floor(Math.random() * 6) + 1;
+                dice.textContent = randomNumber;
+
+                // Change background color
+                body.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                count++;
+
+                // Stop after some time
+                if (count > 10) {
+                    clearInterval(interval);
+
+                    let finalNumber = Math.floor(Math.random() * 6) + 1;
+                    dice.textContent = finalNumber;
+
+                    // Final color based on dice number
+                    body.style.backgroundColor = colors[finalNumber - 1];
+                }
+
+            }, 100);
+        }
+    </script>
+</body>
+
+</html>
